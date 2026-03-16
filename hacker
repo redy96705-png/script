@@ -1,0 +1,51 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("C2", "DarkTheme")
+local Tab = Window:NewTab("hacker")
+local Section = Tab:NewSection("speed")
+Section:NewToggle("เปิดวิ่ง","ปิดวิ่ง", function(state)
+    if state then
+        print("Toggle On")
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 100
+    else
+        print("Toggle Off")
+        game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = 20
+    end
+end)
+
+
+Section:NewSlider("ปรับความเร็ว", "SliderInfo", 1000, 0, function(s) -- 1000 (MaxValue) | 0 (MinValue)
+    game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = s
+end)
+
+Section:NewKeybind("KeybindText", "KeybindInfo", Enum.KeyCode.F, function()
+	Library:ToggleUI()
+end)
+
+local jumpEnabled = false
+local jumpValue = 50
+
+local player = game.Players.LocalPlayer
+
+local function getHumanoid()
+    local char = player.Character or player.CharacterAdded:Wait()
+    return char:WaitForChild("Humanoid")
+end
+
+Section:NewToggle("เปิดกระโดดสูง","ToggleJump",function(state)
+    jumpEnabled = state
+    local humanoid = getHumanoid()
+
+    if state then
+        humanoid.JumpPower = jumpValue
+    else
+        humanoid.JumpPower = 50
+    end
+end)
+
+Section:NewSlider("Jump Power","JumpSlider",200,50,function(value)
+    jumpValue = value
+    if jumpEnabled then
+        local humanoid = getHumanoid()
+        humanoid.JumpPower = value
+    end
+end)
